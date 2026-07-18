@@ -1,5 +1,6 @@
 %global tl_name runtexshebang
 %global tl_revision 68882
+%global tl_bin_links runtexshebang:%{_texmfdistdir}/scripts/runtexshebang/runtexshebang.lua
 
 Name:		texlive-%{tl_name}
 Epoch:		1
@@ -15,6 +16,8 @@ BuildArch:	noarch
 BuildSystem:	texlive
 Requires:	texlive(runtexshebang.bin)
 Provides:	texlive(%{tl_name}) = %{tl_revision}
+Provides:	texlive(%{tl_name}.bin) = %{tl_revision}
+Provides:	texlive-%{tl_name}.bin = %{EVRD}
 
 %description
 In short, a TeX-style shebang (%#!) is a special kind of TeX comment
